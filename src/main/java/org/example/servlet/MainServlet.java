@@ -10,17 +10,28 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+@Configuration
+@ComponentScan (basePackages="org.example")
+class SpringConfig {
+
+}
 
 public class MainServlet extends HttpServlet {
     // контроллер, который будет управлять запросами и делегировать их в сервис
     private PostController controller;
+    private AnnotationConfigApplicationContext context;
 
     @Override
 // инициализация сервлета: создаем репозиторий, сервис и контроллер
     public void init() {
-        final var repository = new PostRepository(); // создаем репозиторий
-        final var service = new PostService(repository); // создаем сервис
-        controller = new PostController(service); // создаем контроллер
+        //----------------------------------ручное создание--------------------
+//        final var repository = new PostRepository(); // создаем репозиторий
+//        final var service = new PostService(repository); // создаем сервис
+//        controller = new PostController(service); // создаем контроллер
+//        -----------------------------------Spring------------------------------
+
+   context=new AnnotationConfigApplicationContext (SpringConfig.class);
+    controller=context.getBean(PostController.class);
     }
 
     @Override
