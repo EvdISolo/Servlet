@@ -1,12 +1,10 @@
 package org.example.service;
 
-
-
-import org.example.exception.NotFoundException;
 import org.example.model.Post;
 import org.example.repository.PostRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public class PostService {
     private final PostRepository repository;
@@ -19,8 +17,8 @@ public class PostService {
         return repository.all();
     }
 
-    public Post getById(long id) {
-        return repository.getById(id).orElseThrow(NotFoundException::new);
+    public Optional<Post> getById(long id) {
+        return repository.getById(id);
     }
 
     public Post save(Post post) {
@@ -31,4 +29,3 @@ public class PostService {
         repository.removeById(id);
     }
 }
-
